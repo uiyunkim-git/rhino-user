@@ -21,8 +21,15 @@
         Default region name : us-east-1
         Default output format [None]: json
 
-
+        docker login script:
+            linux-amd64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/linux-amd64/docker-credential-ecr-login
+            darwin-amd64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/darwin-amd64/docker-credential-ecr-login
+            darwin-arm64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/darwin-arm64/docker-credential-ecr-login
+            windows-amd64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/windows-amd64/docker-credential-ecr-login.exe
+        aws ecr get-login --no-include-email --region us-east-1 docker login -u AWS https://913123821419.dkr.ecr.us-east-1.amazonaws.com/
+        docker login --username AWS -p $(aws ecr get-login-password --region us-east-1) 913123821419.dkr.ecr.us-east-1.amazonaws.com/
         aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin "$(aws sts get-caller-identity --query Account --output text).dkr.ecr.us-east-1.amazonaws.com"
+
 3.
 
 ./docker-push.sh rhino-gc-workgroup-kaist mycontainerv2

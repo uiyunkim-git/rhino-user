@@ -1,6 +1,6 @@
 import numpy
 import pandas as pd
-
+import os
 
 
 if __name__ == '__main__':
@@ -22,7 +22,9 @@ if __name__ == '__main__':
     csv_file_path = '/output/cohort_data.csv'
     df.to_csv(csv_file_path, index=False)
 
-    with open("/output/weight.pt","wb") as f:
+    os.makedirs("/output/file_data/",exist_ok=True)
+
+    with open("/output/file_data/weight.pt","wb") as f:
         f.write(numpy.array([1,2,3,4,5]).tobytes())
     
     
