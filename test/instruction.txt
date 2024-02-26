@@ -1,0 +1,35 @@
+1. clone repository
+
+2. login to sftp
+    sftp rhinosftp@143.248.158.197
+    =&OYA_[2X#KiYJeD
+2. install awscli
+
+    Windows
+    https://awscli.amazonaws.com/AWSCLIV2.msi
+
+    Mac OS
+    https://awscli.amazonaws.com/AWSCLIV2.pkg
+
+    Linux
+    '''
+    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    unzip awscliv2.zip
+    sudo ./aws/install
+    '''
+3. login docker to ecr repository
+
+    a. aws configure
+        AWS Access Key ID
+        AWS Secret Access Key
+        Default region name : us-east-1
+        Default output format [None]: json
+
+
+        aws ecr get-login-password | docker login --username AWS --password-stdin 913123821419.dkr.ecr.us-east-1.amazonaws.com
+    
+    push
+    docker-push.sh rhino-gc-workgroup-kaist $(docker_tag)
+    
+
+3.
