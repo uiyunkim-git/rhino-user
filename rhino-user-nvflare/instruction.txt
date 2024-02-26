@@ -1,0 +1,35 @@
+1. clone repository
+2. install awscli
+
+    Windows
+    https://awscli.amazonaws.com/AWSCLIV2.msi
+
+    Mac OS
+    https://awscli.amazonaws.com/AWSCLIV2.pkg
+
+    Linux
+    '''
+    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    unzip awscliv2.zip
+    sudo ./aws/install
+    '''
+3. login docker to ecr repository
+
+    a. aws configure
+        AWS Access Key ID
+        AWS Secret Access Key
+        Default region name : us-east-1
+        Default output format [None]: json
+
+        docker login script:
+            linux-amd64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/linux-amd64/docker-credential-ecr-login
+            darwin-amd64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/darwin-amd64/docker-credential-ecr-login
+            darwin-arm64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/darwin-arm64/docker-credential-ecr-login
+            windows-amd64: https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/0.7.1/windows-amd64/docker-credential-ecr-login.exe
+        aws ecr get-login --no-include-email --region us-east-1 docker login -u AWS https://913123821419.dkr.ecr.us-east-1.amazonaws.com/
+        docker login --username AWS -p $(aws ecr get-login-password --region us-east-1) 913123821419.dkr.ecr.us-east-1.amazonaws.com/
+        aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin "$(aws sts get-caller-identity --query Account --output text).dkr.ecr.us-east-1.amazonaws.com"
+
+3.
+
+./docker-push.sh rhino-gc-workgroup-kaist mycontainerv2
